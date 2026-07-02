@@ -1,0 +1,17 @@
+agno
+ollama
+fastapi
+uvicorn
+sse-starlette
+pydantic
+requests
+beautifulsoup4
+pandas
+lxml
+qdrant-client
+sentence-transformers
+youtube-transcript-api
+google-api-python-client
+python-dotenv
+openai
+fotmob-api

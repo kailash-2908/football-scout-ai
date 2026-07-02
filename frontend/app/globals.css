@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette - "The Tactical War Room" */
+  --color-primary: #042F2E;        /* Deep Pitch Emerald */
+  --color-accent: #C5A059;         /* Scout Gold */
+  --color-canvas: #F4F7F6;         /* Analytical Off-white */
+  --color-card: #FFFFFF;           /* Pure White Raised */
+  --color-ink: #0A1F1E;            /* Deep Ink Green-Black */
+  --color-muted: #7D9A98;          /* Sage Grey */
+
+  /* High-Contrast Section Accents */
+  --color-stats: #3B82F6;          /* Electric Blue */
+  --color-highlights: #A855F7;     /* Vibrant Purple */
+  --color-tactics: #F97316;        /* Deep Orange */
+  --color-report: #10B981;         /* Emerald Green */
+
+  /* Semantic Recommendation Badges */
+  --badge-sign: #059669;           /* Deep Emerald */
+  --badge-monitor: #2563EB;        /* Royal Blue */
+  --badge-loan: #D97706;            /* Rich Amber */
+  --badge-pass: #DC2626;            /* Crimson */
+
+  /* Spacing System - Precision Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-canvas)] text-[var(--color-ink)] antialiased;
+    font-family: var(--font-body), sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display), serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono), monospace !important;
+  }
+}
+
+@layer components {
+  /* Premium Card - The "Dossier" look */
+  .card {
+    @apply bg-[var(--color-card)] border border-slate-200/60 rounded-2xl transition-all duration-500 ease-out;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card:hover {
+    @apply -translate-y-1.5 shadow-lg border-slate-300/50;
+  }
+
+  /* Status Badges */
+  .badge-sign { background-color: var(--badge-sign); color: white; }
+  .badge-monitor { background-color: var(--badge-monitor); color: white; }
+  .badge-loan { background-color: var(--badge-loan); color: white; }
+  .badge-pass { background-color: var(--badge-pass); color: white; }
+
+  /* High-End Interactive Elements */
+  .btn-primary {
+    @apply bg-[var(--color-primary)] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 active:scale-95 hover:brightness-125 hover:shadow-xl flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-[var(--color-ink)] border border-slate-200 font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:bg-slate-50 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .input-premium {
+    @apply bg-white border-2 border-slate-200 rounded-full px-6 py-4 outline-none transition-all duration-300 focus:border-[var(--color-primary)] focus:ring-4 focus:ring-[var(--color-primary)]/10 text-lg;
+  }
+
+  /* The "Tactical Blueprint" grid overlay */
+  .blueprint-overlay {
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}

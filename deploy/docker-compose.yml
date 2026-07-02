@@ -1,0 +1,31 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    ports: ["8000:8000"]
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - QDRANT_HOST=http://qdrant:6333
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY}
+    volumes: ["../data:/app/data"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: [qdrant]
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    ports: ["3000:3000"]
+    environment:
+      - NEXT_PUBLIC_API_BASE=http://backend:8000
+      - AGUI_BACKEND_URL=http://backend:8000/agui
+    depends_on: [backend]
+
+volumes:
+  qdrant_data:

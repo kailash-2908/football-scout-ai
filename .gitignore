@@ -1,0 +1,7 @@
+.venv/
+.env
+node_modules/
+__pycache__/
+*.db
+.next/
+qdrant_data/
